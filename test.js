@@ -8,10 +8,10 @@ const ok = (c, n) => { if (c) pass++; else { fail++; console.log("FAIL:", n); } 
 const has = (s, n) => ok(html.includes(s), n || "has: " + s.slice(0, 60));
 const hasnt = (s, n) => ok(!html.toLowerCase().includes(s.toLowerCase()), n || "lacks: " + s);
 
-/* files: exactly 9 */
+/* files: exactly 12 */
 const files = fs.readdirSync(dir).filter(f => !f.startsWith("."));
-ok(files.length === 9, "exactly 9 files (got " + files.length + ": " + files.join(",") + ")");
-["index.html","icon.webp","README.md","LICENSE","CODEOWNERS","CONTRIBUTING.md","BRANCH-PROTECTION.md","CODE_OF_CONDUCT.md","test.js"]
+ok(files.length === 14, "exactly 14 files (got " + files.length + ": " + files.join(",") + ")");
+["index.html","icon.webp","README.md","LICENSE","PRIVACY.md","CODEOWNERS","CONTRIBUTING.md","404.html","BRANCH-PROTECTION.md","CHANGELOG.md","CODE_OF_CONDUCT.md","test.js", "SECURITY.md","SUPPORT.md"]
   .forEach(f => ok(fs.existsSync(path.join(dir, f)), "file exists " + f));
 const icon = fs.readFileSync(path.join(dir, "icon.webp"));
 ok(icon.slice(0,4).toString() === "RIFF" && icon.slice(8,12).toString() === "WEBP", "icon is webp");
@@ -22,10 +22,10 @@ ok(embedded.length >= 4, "embedded webp images >=4 (favicon+apple+watermark+pict
 const iconCopies = embedded.filter(b => b.equals(icon));
 ok(iconCopies.length >= 3, "embedded icon byte-matches icon.webp x>=3 (favicon/apple/watermark), got " + iconCopies.length);
 const picCopies = embedded.filter(b => !b.equals(icon));
-ok(picCopies.length === 1, "exactly one embedded picture distinct from icon");
+ok(picCopies.length === 2, "picture + v4 hero distinct from icon");
 if (picCopies.length) ok(picCopies[0].slice(0,4).toString() === "RIFF" && picCopies[0].length < 80000, "picture is compressed webp");
 ok(fs.readFileSync(path.join(dir,"LICENSE"),"utf8").includes("All Rights Reserved"), "license ARR");
-ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@mrj101-dotcom"), "codeowners");
+ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@xgo-dotcom"), "codeowners");
 const contrib = fs.readFileSync(path.join(dir,"CONTRIBUTING.md"),"utf8");
 ok(contrib.toLowerCase().includes("ask first"), "contributing ask first");
 ok(contrib.includes("Xgo Map Skills"), "contributing named for this app");
@@ -152,7 +152,7 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 let compiles = true; try { new Function(script); } catch (e) { compiles = false; console.log(e.message); }
 ok(compiles, "inline JS compiles");
 ok(!html.includes("__ICON_B64__") && !html.includes("__PIC_B64__"), "placeholders replaced");
-ok(html.length < 220000, "single file size sane (" + html.length + ")");
+ok(html.length < 320000, "single file size sane (" + html.length + ")");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
